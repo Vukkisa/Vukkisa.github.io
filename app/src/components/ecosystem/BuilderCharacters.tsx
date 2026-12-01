@@ -18,13 +18,14 @@ import type { ReactNode } from 'react'
 export type CharacterId = 'dev' | 'me' | 'mehp' | 'refined' | 'classic' | 'a' | 'b' | 'c'
 
 /** The platform and the body groups that the animation moves. */
-function Shell({ children, bench, me = false }: { children: ReactNode; bench?: ReactNode; me?: boolean }) {
+function Shell({ children, bench, front, me = false }: { children: ReactNode; bench?: ReactNode; front?: ReactNode; me?: boolean }) {
   return (
     <g className={`eb-builder eb-human${me ? ' eb-me' : ''}`} strokeLinecap="round" strokeLinejoin="round">
       <ellipse cx="0" cy="4" rx="76" ry="14" className="eb-ground" />
       <ellipse cx="0" cy="4" rx="58" ry="9.5" className="eb-soft eb-dash" />
       {bench}
       <g className="eb-lean"><g className="eb-act"><g className="eb-sway">{children}</g></g></g>
+      {front}
     </g>
   )
 }
@@ -273,6 +274,37 @@ const HAND_R = (
 )
 
 /** The little workbench beside AI Builder: a laptop on a low crate, and three building blocks. */
+/** The chair back, behind the builder: it is what makes him look seated. */
+function Chair() {
+  return (
+    <g className="eb-chair" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M-29 -64Q-31 -112 -22 -122H22Q31 -112 29 -64Z" className="eb-fill" />
+      <path d="M0 -64V-8 M-20 -4H20" className="eb-ink" />
+    </g>
+  )
+}
+
+/** The desk in front of him with a laptop seen from behind (its logo glows during an exchange) and a coffee mug. */
+function Desk() {
+  return (
+    <g className="eb-desk" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="-70" y="-44" width="140" height="42" rx="2" className="eb-card" />
+      <path d="M-58 -30H58 M-58 -17H58" className="eb-soft" />
+      <rect x="-76" y="-50" width="152" height="6" rx="2" className="eb-card" />
+      <path d="M-22 -79L-15 -122H15L22 -79Z" className="eb-glow" />
+      <g transform="translate(0 -50)">
+        <rect x="-22" y="-29" width="44" height="28" rx="3" className="eb-card" />
+        <circle cx="0" cy="-15" r="3.6" className="eb-lap-screen" />
+      </g>
+      <g transform="translate(50 -50)">
+        <path d="M-5 -9H5V-2Q5 0 3 0H-3Q-5 0 -5 -2Z" className="eb-card" />
+        <path d="M5 -7H8Q10 -7 10 -4.5T8 -2H5" className="eb-ink" style={{ fill: 'none' }} />
+        <path d="M-2 -12Q-4 -15 -2 -18 M2 -12Q0 -15 2 -18" className="eb-steam eb-soft" />
+      </g>
+    </g>
+  )
+}
+
 function Bench() {
   return (
     <g className="eb-bench" strokeLinecap="round" strokeLinejoin="round">
@@ -344,9 +376,10 @@ function CharacterR() {
  * (hero-lab.css). Headphones are optional (`headphones`); the study compares both.
  */
 /** The portrait's body: relaxed jeans, sneakers, a plain pullover hoodie with the little rising line chart from the t-shirt in the photo. */
-function BodyMe() {
+function BodyMe({ seated = false }: { seated?: boolean }) {
   return (
     <>
+      {!seated && <>
       {/* relaxed jeans with turned-up cuffs, sneakers */}
       <path d="M-19 -64Q-19.5 -36 -16.5 -9H-3Q-1.5 -36 -1.5 -64" className="eb-jean" />
       <path d="M1.5 -64Q2.5 -36 4.5 -9H18Q20.5 -36 19 -64" className="eb-jean" />
@@ -354,6 +387,7 @@ function BodyMe() {
       <ellipse cx="-10" cy="-3.2" rx="10.4" ry="5.6" className="eb-ink-fill" /><ellipse cx="12.5" cy="-3.2" rx="10.4" ry="5.6" className="eb-ink-fill" />
       <path d="M-19.6 -0.6H-0.6 M2.4 -0.6H22.6" className="eb-sole" />
       <path d="M-17 -5.8Q-12 -9 -6 -6.4 M7.6 -5.8Q12.6 -9 18.6 -6.4" className="eb-acc" style={{ strokeWidth: 1.5 }} />
+      </>}
 
       <Arms art={<Tube cloth="cloth" w={10.4} rolled hand={HAND_R} />} />
 
@@ -372,7 +406,7 @@ function BodyMe() {
 
 function CharacterMe({ headphones = false }: { headphones?: boolean }) {
   return (
-    <Shell bench={<Bench />} me>
+    <Shell bench={<Desk />} me>
       <BodyMe />
 
       <Head>
@@ -436,9 +470,11 @@ function HeadCurlyDev() {
 
 function CharacterDev() {
   return (
-    <Shell bench={<Bench />} me>
-      <BodyMe />
-      <HeadCurlyDev />
+    <Shell bench={<Chair />} front={<Desk />} me>
+      <g transform="translate(0 12)" className="eb-seated">
+        <BodyMe seated />
+        <HeadCurlyDev />
+      </g>
     </Shell>
   )
 }

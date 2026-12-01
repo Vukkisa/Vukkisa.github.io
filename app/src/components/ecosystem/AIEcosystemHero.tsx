@@ -268,8 +268,8 @@ const TALL: Layout = { builder: { x: 170, y: 234 }, bs: 0.95, islands: [{ x: 4, 
 
 /** Where each exchange starts on its island (in the island's own 200 x 172 box): the assistant's page, the microphone's waves, the crate, the cylinders. */
 const ANCHOR: Record<Key, Pt> = { gen: { x: 118, y: 96 }, speech: { x: 66, y: 62 }, cv: { x: 143, y: 106 }, data: { x: 76, y: 90 } }
-/** Where it meets AI Builder (their hand), in AI Builder's own coordinates. */
-const HAND: Record<Key, Pt> = { gen: { x: -60, y: -136 }, speech: { x: 54, y: -128 }, cv: { x: -70, y: -104 }, data: { x: 62, y: -94 } }
+/** Where it meets the desk AI Builder sits behind (the laptop in the middle, the desk top either side), in AI Builder's own coordinates. */
+const HAND: Record<Key, Pt> = { gen: { x: -46, y: -60 }, speech: { x: 30, y: -84 }, cv: { x: -60, y: -58 }, data: { x: 58, y: -60 } }
 
 function travel(l: Layout, k: Key): string {
   const i = KEYS.indexOf(k)
@@ -293,11 +293,21 @@ function Exchange({ l }: { l: Layout }) {
   const path = (k: Key) => ({ offsetPath: `path("${travel(l, k)}")` })
   return (
     <g transform={`translate(${l.builder.x} ${l.builder.y}) scale(${l.bs})`} className="eb-cx" aria-hidden="true" pointerEvents="none">
+      {/* What he is thinking about: a small bubble above his head, with the active world's symbol */}
+      <g transform="translate(36 -176)" className="eb-tb">
+        <circle cx="-14" cy="16" r="2.2" className="eb-card" /><circle cx="-19" cy="21" r="1.4" className="eb-card" />
+        <rect x="-16" y="-12" width="32" height="24" rx="8" className="eb-card" />
+        <g className="eb-tb-i eb-tb-gen"><rect x="-5" y="-7" width="10" height="14" rx="1.5" className="eb-accfill" /><path d="M-2.5 -3H2.5 M-2.5 0.5H1" className="eb-acc" /></g>
+        <g className="eb-tb-i eb-tb-speech"><rect x="-2.6" y="-8" width="5.2" height="9.5" rx="2.6" className="eb-accfill" /><path d="M-5.4 -1Q-5.4 5 0 5Q5.4 5 5.4 -1 M0 5V8" className="eb-acc" /></g>
+        <g className="eb-tb-i eb-tb-cv"><path d="M-7 -3V-7H-3 M3 -7H7V-3 M7 3V7H3 M-3 7H-7V3" className="eb-acc" /><circle r="1.8" className="eb-accdot" /></g>
+        <g className="eb-tb-i eb-tb-data">{[[-5.5, -5.5], [0.5, -5.5], [-5.5, 0.5], [0.5, 0.5]].map(([x, y], c) => <rect key={c} x={x} y={y} width="5" height="5" rx="1" className="eb-accfill" />)}</g>
+      </g>
+
       {/* GenAI & RAG: a page arrives and is filed into a knowledge node */}
       <g className="eb-trav eb-trav-gen" style={path('gen')}>
         <rect x="-5" y="-6.5" width="10" height="13" rx="1.5" className="eb-accfill" /><path d="M-2.5 -2H2.5 M-2.5 1.5H1" className="eb-acc" />
       </g>
-      <g transform="translate(-58 -98)"><g className="eb-prop eb-prop-gen">
+      <g transform="translate(-58 -100)"><g className="eb-prop eb-prop-gen">
         <path d="M0 0L-8 -7 M0 0L8 -6 M0 0L7 7" className="eb-soft" />
         <circle cx="-8" cy="-7" r="2" className="eb-card" /><circle cx="8" cy="-6" r="2" className="eb-card" /><circle cx="7" cy="7" r="2" className="eb-card" />
         <circle r="3.4" className="eb-accdot eb-pcore" />
@@ -316,7 +326,7 @@ function Exchange({ l }: { l: Layout }) {
       <g className="eb-trav eb-trav-cv" style={path('cv')}>
         <path d="M-8 -4V-8H-4 M4 -8H8V-4 M8 4V8H4 M-4 8H-8V4" className="eb-acc" /><circle r="1.6" className="eb-accdot" />
       </g>
-      <g transform="translate(-54 -58)"><g className="eb-prop eb-prop-cv">
+      <g transform="translate(-60 -88)"><g className="eb-prop eb-prop-cv">
         <path d="M-6 -2H6V9H-6Z M-6 -2L-3 -6H9L6 -2 M6 -2L9 -6V5L6 9" className="eb-fill" />
         <path d="M-12 -9V-13H-8 M8 -13H12V-9 M12 9V13H8 M-8 13H-12V9" className="eb-acc eb-pbrk" />
       </g></g>
@@ -327,7 +337,7 @@ function Exchange({ l }: { l: Layout }) {
           <rect x="-3" y="-3" width="6" height="6" rx="1.2" className="eb-accfill" />
         </g>
       ))}
-      <g transform="translate(58 -60)"><g className="eb-prop eb-prop-data">
+      <g transform="translate(60 -92)"><g className="eb-prop eb-prop-data">
         <rect x="-14" y="-10" width="28" height="20" rx="3" className="eb-card" />
         <path d="M-14 0H14 M-5 -10V10 M5 -10V10" className="eb-soft" />
         {[[-12, -8], [-3, -8], [7, -8]].map(([x, y], c) => <rect key={c} x={x} y={y} width="7" height="7" className="eb-cellfill" style={{ ['--c' as string]: c }} />)}

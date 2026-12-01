@@ -287,3 +287,26 @@
 .eb-fold { fill: none; stroke: var(--color-fg); stroke-width: 1.1; opacity: .7; }
 .eb-me .eb-brow-me { stroke-width: 1.9; }
 .eb-hp-band { fill: none; stroke: var(--color-fg); stroke-width: 2.2; }
+
+/* The coffee on the desk: a little steam */
+@media (prefers-reduced-motion: no-preference) {
+  .eb-svg .eb-steam { animation: eb-steam 3.2s ease-in-out infinite; }
+}
+@keyframes eb-steam { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: .9; transform: translateY(-2px); } }
+
+/* Seated at the desk: he types on the keys (no arm swings), thinks of the active world, and the screen lights him */
+.eb-svg .eb-seated .eb-arm-l, .eb-svg .eb-seated .eb-arm-r { transform: none; }
+.eb-glow { fill: var(--color-accent); stroke: none; opacity: 0; }
+.eb-tb, .eb-tb-i { opacity: 0; }
+.eb-svg[data-look="gen"] .eb-tb, .eb-svg[data-look="speech"] .eb-tb, .eb-svg[data-look="cv"] .eb-tb, .eb-svg[data-look="data"] .eb-tb { opacity: 1; }
+.eb-svg[data-look="gen"] .eb-tb-gen, .eb-svg[data-look="speech"] .eb-tb-speech, .eb-svg[data-look="cv"] .eb-tb-cv, .eb-svg[data-look="data"] .eb-tb-data { opacity: 1; }
+.eb-svg[data-look="gen"] .eb-glow, .eb-svg[data-look="speech"] .eb-glow, .eb-svg[data-look="cv"] .eb-glow, .eb-svg[data-look="data"] .eb-glow { opacity: .14; }
+@media (prefers-reduced-motion: no-preference) {
+  .eb-tb, .eb-tb-i, .eb-glow { transition: opacity .4s var(--ease); }
+  .eb-svg[data-look] .eb-seated .eb-hand-l, .eb-svg[data-look] .eb-seated .eb-hand-r { animation: eb-tap 7s ease-in-out infinite; }
+  .eb-svg[data-look] .eb-seated .eb-hand-r { animation-delay: -.35s; }
+  .eb-svg:not([data-look="none"]) .eb-seated .eb-hand-l, .eb-svg:not([data-look="none"]) .eb-seated .eb-hand-r { animation-duration: 3.4s; }
+  .eb-svg:not([data-look="none"]) .eb-glow { animation: eb-glow 2.4s ease-in-out infinite; }
+}
+@keyframes eb-tap { 0%, 38%, 100% { transform: translateY(0); } 4%, 12%, 20%, 28% { transform: translateY(1.2px); } 8%, 16%, 24%, 33% { transform: translateY(0); } }
+@keyframes eb-glow { 0%, 100% { opacity: .08; } 50% { opacity: .18; } }
