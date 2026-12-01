@@ -1,0 +1,289 @@
+/* 1. AI Ecosystem, the illustrated world (eb-). Same line-drawn look as the project cartoons. */
+.eb { padding: .75rem; }
+@media (min-width: 40rem) { .eb { padding: 1rem; } }
+.eb-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 2rem; margin-bottom: .25rem; }
+.eb-ctl { font-family: var(--font-mono); font-size: .75rem; color: var(--color-mute); padding: .375rem .5rem; margin: -.375rem -.5rem; border-radius: var(--r-sm); transition: color var(--dur) var(--ease); }
+.eb-ctl:hover { color: var(--color-fg); }
+.eb-svg { width: 100%; height: auto; stroke-linecap: round; stroke-linejoin: round; }
+.eb-tall { display: block; }
+.eb-wide { display: none; }
+@media (min-width: 36rem) { .eb-tall { display: none; } .eb-wide { display: block; } }
+
+/* Drawing vocabulary */
+.eb-ink, .eb-fill, .eb-card, .eb-chip, .eb-acc, .eb-accfill, .eb-beanie, .eb-soft { stroke-width: 1.8; }
+.eb-ink { fill: none; stroke: var(--color-fg); }
+.eb-fill { fill: var(--color-bg); stroke: var(--color-fg); }
+.eb-card { fill: var(--color-card); stroke: var(--color-fg); }
+.eb-chip { fill: var(--color-chip); stroke: var(--color-fg); }
+.eb-acc { fill: none; stroke: var(--color-accent); }
+.eb-accfill { fill: var(--color-accent-soft); stroke: var(--color-accent); }
+.eb-accdot { fill: var(--color-accent); stroke: none; }
+.eb-ink-fill { fill: var(--color-fg); stroke: none; }
+.eb-hl { fill: var(--color-bg); stroke: none; }
+.eb-beanie { fill: var(--color-accent-soft); stroke: var(--color-fg); }
+.eb-soft { fill: none; stroke: var(--color-line-strong); stroke-width: 1.2; }
+.eb-dash { stroke-dasharray: 3 4; }
+.eb-eye { fill: var(--color-bg); stroke: var(--color-fg); stroke-width: 1.1; }
+.eb-pup { fill: var(--color-fg); stroke: none; }
+.eb-ground { fill: var(--color-bg); stroke: var(--color-line-strong); stroke-width: 1.2; }
+.eb-bowl { fill: var(--color-chip); stroke: var(--color-line-strong); stroke-width: 1.2; }
+.eb-isle { fill: var(--color-bg); stroke: var(--color-line-strong); stroke-width: 1.2; transition: stroke var(--dur) var(--ease); }
+.eb-label { font-family: var(--font-sans); font-size: 12.5px; font-weight: 600; fill: var(--color-soft); transition: fill var(--dur) var(--ease); }
+.eb-tiny { font-family: var(--font-mono); font-size: 9px; fill: var(--color-accent); }
+
+/* Worlds */
+.eb-world { outline: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.eb-hit { fill: transparent; }
+.eb-world[data-on="true"] .eb-isle { stroke: var(--color-accent); stroke-width: 1.6; }
+.eb-world[data-on="true"] .eb-label { fill: var(--color-fg); }
+.eb-world:focus-visible .eb-isle { stroke: var(--color-accent); stroke-width: 2.6; }
+.eb-path { fill: none; stroke: var(--color-line-strong); stroke-width: 1.2; stroke-dasharray: 2 5; transition: stroke var(--dur) var(--ease); }
+[data-on="true"] > .eb-path { stroke: var(--color-accent); stroke-width: 1.5; stroke-dasharray: none; }
+.eb-sig { fill: none; stroke: var(--color-accent); stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 0 100; opacity: 0; }
+
+/* Rest state of the little stories (what reduced-motion visitors see) */
+.eb-flash { opacity: 0; }
+/* The exchange objects are hidden at rest. With reduced motion the prop of the active island is simply shown. */
+.eb-trav, .eb-prop { opacity: 0; }
+.eb-trav { offset-rotate: 0deg; }
+[data-look="gen"] .eb-prop-gen, [data-look="speech"] .eb-prop-speech, [data-look="cv"] .eb-prop-cv, [data-look="data"] .eb-prop-data { opacity: 1; }
+.eb-cellfill { fill: var(--color-accent-soft); stroke: var(--color-accent); stroke-width: 1; }
+.eb-tag { opacity: 0; transition: opacity var(--dur) var(--ease); }
+.eb-world[data-on="true"] .eb-tag { opacity: 1; }
+.eb-scan { transform: translateY(8px); opacity: .8; }
+.eb-led { fill: var(--color-line-strong); }
+.eb-led:first-of-type { fill: var(--color-accent); }
+.eb-cube { transform: translate(calc(var(--c) * 14px), calc(var(--c) * 4px)); }
+.eb-flash { fill: none; stroke: var(--color-accent); stroke-width: 1.4; }
+.eb-world[data-on="true"] .eb-iris { transform: translate(2.5px, 0); }
+.eb-world[data-on="true"] .eb-cell { stroke-width: 2.4; }
+.eb-svg[data-look]:not([data-look="none"]) .eb-world[data-on="false"] { opacity: .82; }
+
+/* AI Builder's resting pose toward the active world: a lean, a turn of the head, one arm ready.
+   (This is also the whole pose for reduced motion.) */
+.eb-head, .eb-nod { transform-origin: 0 -124px; }
+[data-look="gen"] .eb-head { transform: rotate(-8deg); }
+[data-look="speech"] .eb-head { transform: rotate(8deg); }
+[data-look="cv"] .eb-head { transform: rotate(-6deg); }
+[data-look="data"] .eb-head { transform: rotate(6deg); }
+[data-look="gen"] .eb-lean { transform: rotate(-2deg); }
+[data-look="speech"] .eb-lean { transform: rotate(1.5deg); }
+[data-look="cv"] .eb-lean { transform: rotate(-3deg); }
+[data-look="data"] .eb-lean { transform: rotate(3deg); }
+[data-look="gen"] .eb-arm-l { transform: rotate(100deg); }
+[data-look="speech"] .eb-arm-r { transform: rotate(-140deg); }
+[data-look="cv"] .eb-arm-l { transform: rotate(70deg); }
+[data-look="data"] .eb-arm-r { transform: rotate(-55deg); }
+[data-look="gen"] .eb-pup { transform: translate(-1.1px, -.8px); }
+[data-look="speech"] .eb-pup { transform: translate(1.1px, -.8px); }
+[data-look="cv"] .eb-pup { transform: translate(-1.1px, .9px); }
+[data-look="data"] .eb-pup { transform: translate(1.1px, .9px); }
+/* On phones every island is below the builder, so the eyes look down. */
+.eb-tall[data-look="gen"] .eb-pup, .eb-tall[data-look="speech"] .eb-pup { transform: translate(var(--lx, -1.1px), .9px); }
+.eb-tall[data-look="speech"] .eb-pup { --lx: 1.1px; }
+.eb-eyes, .eb-gaze, .eb-smile, .eb-mascot, .eb-in, .eb-float, .eb-kn, .eb-wave, .eb-ear, .eb-iris, .eb-brk, .eb-hold, .eb-core, .eb-led, .eb-flash,
+.eb-prop, .eb-pcore, .eb-pbrk, .eb-cellfill { transform-box: fill-box; transform-origin: center; }
+.eb-mascot { transform-origin: 50% 100%; }
+.eb-ear { transform-origin: 20% 50%; }
+.eb-hold { transform-origin: 0 100%; }
+.eb-tline { transform-box: fill-box; transform-origin: 0 50%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .eb-head, .eb-arm, .eb-lean, .eb-pup, .eb-iris { transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
+  .eb-path, .eb-svg .eb-world { transition: stroke var(--dur) var(--ease), opacity .3s var(--ease); }
+
+  .eb-in { animation: eb-rise .8s var(--ease) both; animation-delay: calc(var(--i) * .14s + .1s); }
+  .eb-float { animation: eb-float 9s ease-in-out infinite; animation-delay: calc(var(--i) * -2.3s); }
+
+  /* AI Builder at rest: breathing, a little sway, a blink every few seconds */
+  .eb-sway { animation: eb-sway 7s ease-in-out infinite; }
+  .eb-eyes { animation: eb-blink 6s ease-in-out infinite; }
+
+  /* Signals: sparse and slow everywhere, clearer on the active path */
+  .eb-sig { stroke-dasharray: 1.5 98.5; opacity: .5; animation: eb-travel 8s linear infinite; animation-delay: calc(var(--i) * -2s); }
+  [data-on="true"] > .eb-sig { opacity: 1; animation-duration: 2.8s; animation-delay: 0s; }
+
+  /* The exchange. One 5-second beat per island, matching the tour: anticipation (0 to 10%), the action
+     and the travelling object (10 to 40%), the island's response and AI Builder's reaction (40 to 60%),
+     recovery (60 to 80%), then a rest at idle, so each island hands over to the next without a jump.
+     Every island has its own body, hand, head and eye moves. */
+  .eb-svg[data-look="gen"] .eb-act { animation: eb-act-gen 5s ease-in-out infinite; }
+  .eb-svg[data-look="gen"] .eb-hand-l { animation: eb-hand-gen 5s ease-in-out infinite; }
+  .eb-svg[data-look="gen"] .eb-nod { animation: eb-nod-gen 5s ease-in-out infinite; }
+  .eb-svg[data-look="gen"] .eb-gaze, .eb-svg[data-look="speech"] .eb-gaze { animation: eb-gaze-wide 5s ease-in-out infinite; }
+  .eb-svg[data-look="gen"] .eb-smile, .eb-svg[data-look="speech"] .eb-smile, .eb-svg[data-look="data"] .eb-smile { animation: eb-smile 5s ease-in-out infinite; }
+  .eb-svg[data-look="gen"] .eb-trav-gen { animation: eb-trav-gen 5s ease-in-out infinite; }
+  .eb-svg[data-look="gen"] .eb-prop-gen { animation: eb-prop-gen 5s ease-in-out infinite; }
+  .eb-svg[data-look="gen"] .eb-pcore { animation: eb-pcore 5s ease-in-out infinite; }
+
+  .eb-svg[data-look="speech"] .eb-act { animation: eb-act-speech 5s ease-in-out infinite; }
+  .eb-svg[data-look="speech"] .eb-hand-r { animation: eb-hand-speech 5s ease-in-out infinite; }
+  .eb-svg[data-look="speech"] .eb-nod { animation: eb-nod-speech 5s ease-in-out infinite; }
+  .eb-svg[data-look="speech"] .eb-trav-speech { animation: eb-trav-speech 5s ease-in-out infinite; }
+  .eb-svg[data-look="speech"] .eb-prop-speech { animation: eb-prop-speech 5s ease-in-out infinite; }
+  .eb-svg[data-look="speech"] .eb-tline { animation: eb-line 5s ease-in-out infinite; animation-delay: calc(var(--t) * .22s); }
+
+  .eb-svg[data-look="cv"] .eb-act { animation: eb-act-cv 5s ease-in-out infinite; }
+  .eb-svg[data-look="cv"] .eb-hand-l { animation: eb-hand-cv 5s ease-in-out infinite; }
+  .eb-svg[data-look="cv"] .eb-nod { animation: eb-nod-cv 5s ease-in-out infinite; }
+  .eb-svg[data-look="cv"] .eb-gaze { animation: eb-gaze-cv 5s ease-in-out infinite; }
+  .eb-svg[data-look="cv"] .eb-trav-cv { animation: eb-trav-cv 5s ease-in-out infinite; }
+  .eb-svg[data-look="cv"] .eb-prop-cv { animation: eb-prop-cv 5s ease-in-out infinite; }
+  .eb-svg[data-look="cv"] .eb-pbrk { animation: eb-snap 5s ease-in-out infinite; }
+
+  .eb-svg[data-look="data"] .eb-act { animation: eb-act-data 5s ease-in-out infinite; }
+  .eb-svg[data-look="data"] .eb-hand-r { animation: eb-hand-data 5s ease-in-out infinite; }
+  .eb-svg[data-look="data"] .eb-nod { animation: eb-nod-data 5s ease-in-out infinite; }
+  .eb-svg[data-look="data"] .eb-trav-data { animation: eb-trav-data 5s ease-in-out infinite; animation-delay: calc(var(--c) * .4s); }
+  .eb-svg[data-look="data"] .eb-prop-data { animation: eb-prop-data 5s ease-in-out infinite; }
+  .eb-svg[data-look="data"] .eb-cellfill { animation: eb-cell 5s ease-in-out infinite; animation-delay: calc(var(--c) * .4s); }
+
+  /* The workbench joins in: the laptop screen lights as the exchange lands, the top block hops as data arrives */
+  .eb-svg:not([data-look="none"]) .eb-lap-screen { animation: eb-lap 5s ease-in-out infinite; }
+  .eb-svg[data-look="data"] .eb-bblock { animation: eb-block 5s ease-in-out infinite; }
+
+  /* The islands respond, on the same 5-second beat */
+  [data-on="true"] .eb-mascot:not(.eb-listener):not(.eb-cam) { animation: eb-send 5s ease-in-out infinite; }
+  [data-on="true"] .eb-hold { animation: eb-give 5s ease-in-out infinite; }
+  [data-on="true"] .eb-kn { animation: eb-ack 5s ease-in-out infinite; }
+  [data-on="true"] .eb-core { animation: eb-ack-core 5s ease-in-out infinite; }
+  [data-on="true"] .eb-wave { animation: eb-wave 5s ease-in-out infinite; animation-delay: calc(var(--w) * .4s); }
+  [data-on="true"] .eb-listener { animation: eb-tilt 5s ease-in-out infinite; }
+  [data-on="true"] .eb-ear { animation: eb-ear 5s ease-in-out infinite; }
+  [data-on="true"] .eb-brk { animation: eb-around 5s ease-in-out infinite; }
+  [data-on="true"] .eb-scan { animation: eb-scan 2.4s ease-in-out infinite alternate; }
+  [data-on="true"] .eb-flash { animation: eb-flash 5s ease-out infinite; }
+  [data-on="true"] .eb-led { animation: eb-led 2.4s steps(1, end) infinite; animation-delay: calc(var(--l) * .8s); }
+  [data-on="true"] .eb-cube { animation: eb-cube 2.7s linear infinite; animation-delay: calc(var(--c) * .9s); }
+  .eb-cap-p, .eb-cap-h { animation: eb-fade .35s var(--ease) both; }
+}
+@keyframes eb-rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes eb-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes eb-sway { 0%, 100% { transform: rotate(-.5deg) translateY(0); } 50% { transform: rotate(.5deg) translateY(-1px); } }
+@keyframes eb-blink { 0%, 94%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(.1); } }
+@keyframes eb-travel { from { stroke-dashoffset: 1.5; } to { stroke-dashoffset: -98.5; } }
+
+/* Shared reaction beats */
+@keyframes eb-gaze-wide { 0%, 4%, 48%, 100% { transform: scale(1, 1); } 12%, 34% { transform: scale(1.18, 1.18); } }
+@keyframes eb-smile { 0%, 50%, 74%, 100% { transform: scale(1); } 58%, 66% { transform: scale(1.35); } }
+@keyframes eb-send { 0%, 3%, 16%, 100% { transform: translateY(0); } 9% { transform: translateY(-3px); } }
+@keyframes eb-give { 0%, 5%, 18%, 100% { transform: rotate(0); } 10% { transform: rotate(-14deg); } }
+@keyframes eb-ack { 0%, 56%, 78%, 100% { transform: translateY(0); } 66% { transform: translateY(-3px); } }
+@keyframes eb-ack-core { 0%, 58%, 76%, 100% { transform: scale(1); } 66% { transform: scale(1.4); } }
+
+/* GenAI & RAG: catch a page, file it into the knowledge node, a double nod */
+@keyframes eb-act-gen { 0%, 80%, 100% { transform: rotate(0); } 8% { transform: rotate(1.6deg); } 24% { transform: rotate(-2.6deg); } 46% { transform: rotate(-1.2deg); } 60% { transform: rotate(.8deg); } }
+@keyframes eb-hand-gen { 0%, 80%, 100% { transform: rotate(0); } 8% { transform: rotate(-10deg); } 24% { transform: rotate(18deg); } 38% { transform: rotate(16deg); } 50% { transform: rotate(-34deg); } 62% { transform: rotate(-30deg); } }
+@keyframes eb-nod-gen { 0%, 80%, 100% { transform: translateY(0) rotate(0); } 8% { transform: translateY(-1px) rotate(2deg); } 22% { transform: translateY(0) rotate(-4deg); } 44% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(2px) rotate(-1deg); } 54% { transform: translateY(0) rotate(0); } 58% { transform: translateY(2px) rotate(0); } 64% { transform: translateY(0) rotate(0); } }
+@keyframes eb-trav-gen {
+  0%, 8% { offset-distance: 0%; opacity: 0; transform: translate(0, 0) scale(.8); }
+  13% { opacity: 1; transform: translate(0, 0) scale(1); }
+  38% { offset-distance: 100%; opacity: 1; transform: translate(0, 0) scale(1); }
+  52% { offset-distance: 100%; opacity: 1; transform: translate(2px, 36px) scale(.45); }
+  56%, 100% { offset-distance: 100%; opacity: 0; transform: translate(2px, 38px) scale(.3); }
+}
+@keyframes eb-prop-gen { 0%, 38% { opacity: 0; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.12); } 56% { opacity: 1; transform: scale(1); } 76% { opacity: 1; transform: scale(1); } 88%, 100% { opacity: 0; transform: scale(.9); } }
+@keyframes eb-pcore { 0%, 48%, 100% { transform: scale(1); } 54% { transform: scale(1.5); } 62% { transform: scale(1); } }
+
+/* Speech AI: perk up, cup a hand to the ear, the sound becomes a transcript, a satisfied nod */
+@keyframes eb-act-speech { 0%, 80%, 100% { transform: rotate(0) translateY(0); } 8% { transform: rotate(0) translateY(-1.5px); } 24% { transform: rotate(2.2deg) translateY(0); } 46% { transform: rotate(1.4deg) translateY(0); } 62% { transform: rotate(-.6deg) translateY(0); } }
+@keyframes eb-hand-speech { 0%, 80%, 100% { transform: rotate(0); } 8% { transform: rotate(8deg); } 24% { transform: rotate(-6deg); } 44% { transform: rotate(-6deg); } 56% { transform: rotate(14deg); } 70% { transform: rotate(10deg); } }
+@keyframes eb-nod-speech { 0%, 80%, 100% { transform: translateY(0) rotate(0); } 10% { transform: translateY(-1.5px) rotate(0); } 24%, 44% { transform: translateY(-1px) rotate(5deg); } 54% { transform: translateY(1.5px) rotate(2deg); } 60% { transform: translateY(2px) rotate(0); } 66% { transform: translateY(0) rotate(0); } }
+@keyframes eb-trav-speech {
+  0%, 8% { offset-distance: 0%; opacity: 0; transform: scale(.8); }
+  13% { opacity: 1; transform: scale(1); }
+  36% { offset-distance: 100%; opacity: 1; transform: scale(1); }
+  44%, 100% { offset-distance: 100%; opacity: 0; transform: scale(.5); }
+}
+@keyframes eb-prop-speech { 0%, 38% { opacity: 0; transform: scale(.85); } 46% { opacity: 1; transform: scale(1.06); } 50% { opacity: 1; transform: scale(1); } 76% { opacity: 1; transform: scale(1); } 88%, 100% { opacity: 0; transform: scale(.95); } }
+@keyframes eb-line { 0%, 40% { transform: scaleX(0); } 48%, 76% { transform: scaleX(1); } 86%, 100% { transform: scaleX(0); } }
+@keyframes eb-wave { 0%, 100% { opacity: .4; transform: translateX(-2px); } 8% { opacity: 1; transform: translateX(0); } 20% { opacity: .4; transform: translateX(3px); } }
+@keyframes eb-tilt { 0%, 12%, 48%, 100% { transform: rotate(0); } 22%, 38% { transform: rotate(4deg); } }
+@keyframes eb-ear { 0%, 12%, 30%, 100% { transform: rotate(0); } 16%, 24% { transform: rotate(14deg); } 20% { transform: rotate(0); } }
+
+/* Computer Vision: lean in, narrow the eyes and sweep a scan out, then widen them when the crate is identified */
+@keyframes eb-act-cv { 0%, 84%, 100% { transform: rotate(0) translateY(0); } 8% { transform: rotate(1.5deg) translateY(-1px); } 22%, 44% { transform: rotate(-3.2deg) translateY(0); } 56% { transform: rotate(-1deg) translateY(0); } 72% { transform: rotate(.4deg) translateY(0); } }
+@keyframes eb-hand-cv { 0%, 78%, 100% { transform: rotate(0); } 8% { transform: rotate(-8deg); } 20%, 40% { transform: rotate(6deg); } 46% { transform: rotate(-4deg); } 60% { transform: rotate(-2deg); } }
+@keyframes eb-nod-cv { 0%, 80%, 100% { transform: translateY(0) rotate(0); } 12%, 38% { transform: translateY(1px) rotate(-3deg); } 44% { transform: translateY(-1.5px) rotate(1deg); } 56% { transform: translateY(2px) rotate(0); } 64% { transform: translateY(0) rotate(0); } }
+@keyframes eb-gaze-cv { 0%, 6%, 66%, 100% { transform: scale(1, 1); } 12%, 36% { transform: scale(1.05, .6); } 42%, 54% { transform: scale(1.2, 1.2); } }
+@keyframes eb-trav-cv {
+  0%, 8% { offset-distance: 100%; opacity: 0; transform: scale(.7); }
+  14% { opacity: 1; transform: scale(1); }
+  38% { offset-distance: 0%; opacity: 1; transform: scale(1); }
+  46%, 100% { offset-distance: 0%; opacity: 0; transform: scale(1.35); }
+}
+@keyframes eb-prop-cv { 0%, 44% { opacity: 0; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.1); } 54% { opacity: 1; transform: scale(1); } 76% { opacity: 1; transform: scale(1); } 88%, 100% { opacity: 0; transform: scale(.9); } }
+@keyframes eb-snap { 0%, 44% { transform: scale(1.6); } 54%, 100% { transform: scale(1); } }
+@keyframes eb-around { 0%, 10%, 40%, 52%, 100% { transform: translate(0, 0) scale(1); } 18% { transform: translate(3px, -2px) scale(1); } 26% { transform: translate(-1px, 2px) scale(1); } 34% { transform: translate(-3px, -1px) scale(1); } 45% { transform: translate(0, 0) scale(.93); } }
+@keyframes eb-scan { from { transform: translateY(-6px); } to { transform: translateY(22px); } }
+@keyframes eb-flash { 0%, 40% { opacity: 0; transform: scale(1); } 42% { opacity: .7; transform: scale(1); } 58%, 100% { opacity: 0; transform: scale(1.7); } }
+
+/* Data & SQL: scoop blocks as they arrive (a small bounce for each), arrange them into the grid, then a satisfied nod */
+@keyframes eb-act-data { 0%, 80%, 100% { transform: rotate(0) translateY(0); } 8% { transform: rotate(-1.4deg) translateY(0); } 20% { transform: rotate(3deg) translateY(0); } 23%, 31%, 39% { transform: rotate(3deg) translateY(1.4px); } 26%, 34%, 42% { transform: rotate(3deg) translateY(0); } 46% { transform: rotate(1.6deg) translateY(0); } 60% { transform: rotate(.4deg) translateY(0); } }
+@keyframes eb-hand-data { 0%, 80%, 100% { transform: rotate(0); } 8% { transform: rotate(10deg); } 20%, 28%, 36% { transform: rotate(-8deg); } 24%, 32%, 40% { transform: rotate(-3deg); } 50% { transform: rotate(18deg); } 60% { transform: rotate(14deg); } }
+@keyframes eb-nod-data { 0%, 80%, 100% { transform: translateY(0) rotate(0); } 23%, 31%, 39% { transform: translateY(1.5px) rotate(0); } 20%, 26%, 34%, 42% { transform: translateY(0) rotate(0); } 54% { transform: translateY(2.5px) rotate(0); } 60% { transform: translateY(0) rotate(0); } }
+@keyframes eb-trav-data {
+  0%, 5% { offset-distance: 0%; opacity: 0; transform: scale(.8); }
+  8% { opacity: 1; transform: scale(1); }
+  22% { offset-distance: 100%; opacity: 1; transform: scale(1); }
+  26%, 100% { offset-distance: 100%; opacity: 0; transform: scale(.5); }
+}
+@keyframes eb-prop-data { 0%, 16% { opacity: 0; transform: scale(.85); } 22% { opacity: 1; transform: scale(1.05); } 26% { opacity: 1; transform: scale(1); } 76% { opacity: 1; transform: scale(1); } 88%, 100% { opacity: 0; transform: scale(.95); } }
+@keyframes eb-cell { 0%, 24% { opacity: 0; transform: scale(.6); } 30% { opacity: 1; transform: scale(1.15); } 34% { opacity: 1; transform: scale(1); } 76% { opacity: 1; transform: scale(1); } 88%, 100% { opacity: 0; transform: scale(.8); } }
+@keyframes eb-cube { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(46px, 17px); } }
+@keyframes eb-lap { 0%, 36% { opacity: .3; } 50%, 68% { opacity: .9; } 84%, 100% { opacity: .3; } }
+@keyframes eb-block { 0%, 22%, 44%, 100% { transform: translateY(0); } 26%, 34%, 40% { transform: translateY(-4px); } 30%, 38% { transform: translateY(0); } }
+@keyframes eb-fade { from { opacity: 0; } }
+
+.eb-cap { margin-top: .5rem; padding-top: .75rem; border-top: 1px solid var(--color-line); min-height: 9.25rem; }
+.eb-cap-h { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .75rem; }
+.eb-cap-name { font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; letter-spacing: -.01em; }
+.eb-status { font-family: var(--font-mono); font-size: .6875rem; color: var(--color-mute); }
+.eb-status::before { content: ""; display: inline-block; width: .4rem; height: .4rem; margin-right: .4rem; border-radius: 50%; background: var(--color-mute); vertical-align: .05em; }
+.eb-status[data-tone="progress"]::before { background: var(--color-progress); }
+.eb-status[data-tone="live"]::before { background: var(--color-live); }
+.eb-cap-p { margin-top: .375rem; font-size: .9375rem; line-height: 1.6; color: var(--color-soft); }
+.eb-cap-note { margin-top: .75rem; font-size: .75rem; color: var(--color-mute); }
+
+/* AI Builder character studies (eb-): drawing vocabulary for the new looks */
+.eb-tube-o { fill: none; stroke: var(--color-fg); stroke-linecap: round; stroke-linejoin: round; }
+.eb-tube-cloth { fill: none; stroke: var(--color-accent-soft); stroke-linecap: round; stroke-linejoin: round; }
+.eb-tube-chip { fill: none; stroke: var(--color-chip); stroke-linecap: round; stroke-linejoin: round; }
+.eb-tube-skin { fill: none; stroke: var(--eb-skin, var(--color-bg)); stroke-linecap: round; stroke-linejoin: round; }
+.eb-cloth { fill: var(--color-accent-soft); stroke: var(--color-fg); stroke-width: 1.8; }
+/* The new characters are people, so they get a warm skin tone and dark hair that read on both themes
+   (the outlines still follow the theme). Change these four values to retune the look. */
+.eb-human { --eb-skin: #d9a680; --eb-hair: #2b201c; --eb-white: #f7f3ee; --eb-dark: #1d1613; }
+.eb-skin { fill: var(--eb-skin); stroke: var(--color-fg); stroke-width: 1.8; }
+.eb-hair { fill: var(--eb-hair); stroke: var(--color-fg); stroke-width: 1.3; }
+.eb-fline { fill: none; stroke: var(--eb-dark); stroke-width: 1.4; }
+.eb-dotf { fill: var(--eb-dark); stroke: none; }
+.eb-human .eb-brow { stroke: var(--eb-hair); }
+.eb-human .eb-eye { fill: var(--eb-white); stroke: var(--eb-dark); stroke-width: 1; }
+.eb-human .eb-pup { fill: var(--eb-dark); }
+.eb-thin { fill: none; stroke: var(--color-fg); stroke-width: 1.3; }
+.eb-brow { fill: none; stroke: var(--color-fg); stroke-width: 1.7; }
+.eb-glass { fill: none; stroke: var(--color-accent); stroke-width: 1.4; }
+.eb-sole { fill: none; stroke: var(--color-bg); stroke-width: 1.6; }
+
+/* The picker in the ecosystem figure, and the side-by-side study */
+.eb-toggle { display: inline-flex; align-items: center; gap: .375rem; margin-left: auto; font-size: .8125rem; color: var(--color-soft); }
+.hl-tabs { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 40rem) { .hl-tabs { grid-template-columns: repeat(2, 1fr); } }
+
+/* Refined character and workbench */
+.eb-jean { fill: var(--color-chip); stroke: var(--color-fg); stroke-width: 1.8; }
+.eb-lap-screen { fill: var(--color-accent-soft); stroke: none; }
+[data-look]:not([data-look="none"]) .eb-lap-screen { fill: var(--color-accent); opacity: .55; }
+.eb-bblock { transform-box: fill-box; transform-origin: 50% 100%; }
+
+/* The portrait character: flat colours taken from the photo */
+.eb-me { --eb-skin: #b07a55; --eb-hair: #1c1714; --eb-beard: #34261f; --eb-hair2: #3d312b; --eb-frame: #ece6dd; }
+.eb-beard { fill: var(--eb-beard); stroke: none; }
+.eb-curl { fill: none; stroke: var(--eb-hair2); stroke-width: 1.3; }
+.eb-frame { fill: rgba(255, 255, 255, .1); stroke: var(--eb-frame); stroke-width: 1; }
+.eb-frame-line { fill: none; stroke: var(--eb-frame); stroke-width: 1; }
+.eb-teeth { fill: var(--eb-white); stroke: var(--eb-dark); stroke-width: 1; }
+.eb-fold { fill: none; stroke: var(--color-fg); stroke-width: 1.1; opacity: .7; }
+.eb-me .eb-brow-me { stroke-width: 1.9; }
+.eb-hp-band { fill: none; stroke: var(--color-fg); stroke-width: 2.2; }

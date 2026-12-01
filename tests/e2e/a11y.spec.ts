@@ -48,9 +48,11 @@ test('keyboard: every focus stop shows a visible focus indicator', async ({ page
       const outline = s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0
       // SVG handles in the zone check draw their own ring on the first circle instead.
       const ring = el.matches('g[role=button]') && getComputedStyle(el.querySelector('circle')!).strokeWidth === '3px'
+      // Ecosystem islands recolour and thicken their outline on focus.
+      const isle = el.matches('g.eb-world') && getComputedStyle(el.querySelector('.eb-isle')!).strokeWidth === '2.6px'
       // Visually hidden radios show focus on their label.
       const label = el.matches('input.sr-only') && getComputedStyle(el.closest('label')!).outlineStyle !== 'none'
-      return { name: (el.getAttribute('aria-label') ?? el.textContent ?? '').trim().slice(0, 40), ok: outline || ring || label }
+      return { name: (el.getAttribute('aria-label') ?? el.textContent ?? '').trim().slice(0, 40), ok: outline || ring || isle || label }
     })
     if (r === null || r === 'loop') break
     if (!r.ok) missing.push(r.name)

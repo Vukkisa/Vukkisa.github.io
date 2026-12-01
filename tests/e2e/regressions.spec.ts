@@ -80,6 +80,7 @@ test('B4: navigation and section headings have clean accessible names', async ({
 test('B6: looping animations pause when they are off screen', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
+  await page.locator('#top figure.eb').waitFor() // the hero figure loads as its own chunk
   await scrollToMiddle(page, '#top figure') // the figure sits below the first screen: bring it into view
   await expect.poll(async () => (await loopingAnimations(page)).some(a => a.state === 'running')).toBe(true) // alive while it is on screen
   await scrollToY(page, 1e6) // the bottom of the page: hero and journey are far away

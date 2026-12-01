@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { ProjectVisual } from './components/ProjectVisual'
 import { certifications, chapters, education, intro, moreWork, now, projects, site, skillGroups } from './data/content'
 import { organicRoute, sketchRing, smoothPath, type Pt } from './lib/sketch'
@@ -6,7 +6,7 @@ import { Sketched } from './components/Sketched'
 import { CaseStudy } from './components/CaseStudy'
 import { CommandPalette } from './components/CommandPalette'
 import { Landscape } from './components/Landscape'
-import { SignalFigure } from './components/SignalFigure'
+const AIEcosystemHero = lazy(() => import('./components/ecosystem/AIEcosystemHero').then(m => ({ default: m.AIEcosystemHero })))
 import { RagFlow } from './components/RagFlow'
 import { Tokenizer } from './components/Tokenizer'
 import { ZoneTest } from './components/ZoneTest'
@@ -608,7 +608,7 @@ export default function App() {
           </ul>
           <p className="rise mt-8 text-[1.0625rem] leading-relaxed text-soft" style={{ ['--d' as string]: '520ms' }}>{intro.summary}</p>
           <div data-loop data-reveal className="mt-12">
-            <Sketched when="view" seed={41} pad={6} rad={14}><SignalFigure /></Sketched>
+            <Sketched when="view" seed={41} pad={6} rad={14}><Suspense fallback={<div aria-hidden="true" className="min-h-[49.75rem] min-[36rem]:min-h-[38.5rem]" />}><AIEcosystemHero /></Suspense></Sketched>
           </div>
         </section>
 

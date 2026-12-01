@@ -51,24 +51,25 @@ test.describe('hero', () => {
     })
   }
 
-  test('the technical figure is labelled an illustration and fully readable without motion', async ({ page }) => {
+  test('the ecosystem figure says it is an illustration and is fully readable without motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/')
-    const fig = page.locator('#top figure')
-    await expect(fig.getByText('Illustration', { exact: true })).toBeVisible()
-    await expect(fig.locator('figcaption')).toContainText('Not real audio, and no results.')
-    for (const stage of ['Denoise', 'Segment', 'Transcribe', 'Score']) await expect(fig.getByText(stage, { exact: true })).toBeVisible()
-    // No readable text in the hero is hidden or mid-animation (the decorative hover badge is aria-hidden).
-    const hidden = await page.locator('#top *').evaluateAll(els =>
+    const fig = page.locator('#top figure.eb')
+    await expect(fig.locator('figcaption')).toContainText('An illustration drawn from my project descriptions. No live data and no results are shown.')
+    for (const world of ['GenAI & RAG', 'Speech AI', 'Computer Vision', 'Data & SQL']) await expect(fig.getByText(world, { exact: true }).first()).toBeAttached()
+    // No readable text in the hero is hidden or mid-animation (aria-hidden decoration aside).
+    const hidden = await page.locator('#top figcaption *').evaluateAll(els =>
       els.filter(e => !e.closest('[aria-hidden="true"]') && e.textContent!.trim() && getComputedStyle(e).opacity !== '1').map(e => e.textContent!.trim().slice(0, 30)))
     expect(hidden).toEqual([])
     expect(await loopingAnimations(page)).toEqual([])
   })
 
-  test('with motion allowed, the figure has exactly one sweeping playhead and staged highlights', async ({ page }) => {
+  test('with motion allowed, the character animates and the tour moves between worlds', async ({ page }) => {
     await page.goto('/')
-    const names = (await loopingAnimations(page)).map(a => a.name)
-    expect(names.filter(n => n === 'sweep')).toHaveLength(1)
-    expect(names.filter(n => n === 'stage')).toHaveLength(4)
+    const fig = page.locator('#top figure.eb')
+    await fig.waitFor()
+    await fig.scrollIntoViewIfNeeded()
+    await expect.poll(async () => (await loopingAnimations(page)).some(a => a.name.startsWith('eb-act-'))).toBe(true)
+    await expect(fig.getByRole('button', { name: 'Pause tour' })).toBeVisible()
   })
 })
