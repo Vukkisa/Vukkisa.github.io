@@ -1,10 +1,13 @@
 name: CI
 
-# Checks every pull request: types, unit tests, a fresh build (which must match the committed
-# build, since GitHub Pages serves the committed files), the size budget, then browser and
-# accessibility tests.
+# Checks every pull request and every push to main: types, unit tests, a fresh build (which must
+# match the committed build, since GitHub Pages serves the committed files), the size budget, then
+# browser and accessibility tests. Pushes to other branches don't run it (open a pull request), so a
+# change is never checked twice.
 on:
   pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -12,7 +15,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # A newer push to a pull request replaces the older run; runs on main are all kept.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:

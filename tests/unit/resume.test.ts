@@ -1,7 +1,7 @@
 /**
  * The résumé's source (resume/resume.html) must agree with the portfolio's verified facts in
  * app/src/data/content.ts, and the PDF the portfolio links to must exist where it links.
- * (The PDF's own text is checked by hand when it is regenerated: `npm run resume`.)
+ * (The PDF's own text is checked by hand when it is regenerated: `npm run resume`. The source's wording follows the PDF.)
  */
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
@@ -44,10 +44,16 @@ describe('résumé source', () => {
     for (const l of projects.flatMap(p => p.links).filter(l => /KnowYourRules$|AI_Surveillance$|ez-learn/.test(l.href))) {
       expect(html).toContain(l.href.replace('https://', '').replace(/\/$/, ''))
     }
-    // Evaluation is stated honestly: what hasn't been measured or can't be shared says so.
-    expect(text).toMatch(/not a legal review; not legal advice/)
+    // Status follows the résumé PDF: KnowYourRules is completed and has a live demo.
+    expect(text).toMatch(/Sep 2026 – Nov 2026 \(Completed\)/)
+    expect(html).toContain('href="https://knowyourrules-api.vercel.app/"')
+    // Claims stay honest: the fine-tuning is still running, and no benchmark numbers are claimed.
+    expect(text).toMatch(/Currently fine-tuning Indic-Conformer/)
+    // Both disclosures stay in the source (and in the PDF): KnowYourRules is not legal advice, and the AiSpry code is private.
+    expect(text).toMatch(/states when a rule is not covered\. Not legal advice\./)
+    expect(text).toMatch(/railway audio\. Company project; source code is not public\./)
+    expect(text).not.toMatch(/Fine-tuned Indic-Conformer/)
     expect(text).not.toMatch(/\d+\s?FPS/i)   // no benchmark numbers are claimed for AI Surveillance
-    expect(text).toMatch(/code, data and results are not public/)
   })
 
   it('stays ATS-friendly: one column, no tables, images or scripts', () => {

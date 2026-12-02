@@ -9,7 +9,7 @@ and speech-recognition projects.
 
 One page, dark by default with a light theme, in these sections:
 
-- **Hero:** who I am, what I'm working on now, and an illustration of the speech-recognition pipeline.
+- **Hero:** who I am, what I'm working on now, and an illustrated "AI ecosystem": AI Builder at a desk, with four small worlds (GenAI & RAG, Speech AI, Computer Vision, Data & SQL) that take turns, or that you can hover, tap or pin.
 - **Selected work:** four projects (KnowYourRules, AI Surveillance, railway speech recognition,
   Ez-Learn). Each has a card and an expandable case study: problem, architecture, my part,
   evaluation, limitations and links. A case study opens from a link: `/#<project-id>-case`.
@@ -55,7 +55,7 @@ app/                     source (Vite root)
     data/corpus.ts       the RAG experiment's documents, built from content.ts
     App.tsx              the page: nav, hand-drawn scroll line, hero, project cards, journey, Lab, about, contact
     pen.css              the shared hand-drawn pen (outlines, scroll line, nav indicator, journey dots)
-    components/          CommandPalette, Sketched, CaseStudy, ProjectVisual, SignalFigure, Landscape,
+    components/          CommandPalette, Sketched, CaseStudy, ProjectVisual, Landscape, ecosystem/ (the hero),
                          RagFlow, ZoneTest, Tokenizer (the Lab), DesignTokens, layout/
     lib/                 prefs (preferences), sketch (pen geometry), rag, tokenize, geometry, utils
     hooks/               active section, deep links, scroll reveal, pausing off-screen animation
