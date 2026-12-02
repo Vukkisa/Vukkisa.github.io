@@ -34,22 +34,6 @@ export const intro = {
     'Postgraduate student in AI & Data Science at Jio Institute and Associate Data Scientist intern at AiSpry, after two and a half years as a Data Developer at TCS working on telecom billing systems. I build retrieval, computer-vision and speech-recognition systems.',
 }
 
-/**
- * The hero's illustration: the speech-recognition pipeline from the AiSpry internship, stage by
- * stage. Every name here is from the project card below (approved by the owner); nothing shows
- * real audio or results.
- */
-export const signalFigure = {
-  title: 'Noisy railway audio → text',
-  caption: 'Illustration of my internship pipeline. Not real audio, and no results.',
-  stages: [
-    { name: 'Denoise', detail: 'Spectral · RNNoise · DeepFilterNet' },
-    { name: 'Segment', detail: 'Silence and voice (Silero VAD)' },
-    { name: 'Transcribe', detail: 'Whisper · Indic-Conformer · Qwen3-ASR' },
-    { name: 'Score', detail: 'Word and character error rate' },
-  ],
-}
-
 export type Link = { label: string; href: string; note?: string }
 
 export type CaseStudy = {

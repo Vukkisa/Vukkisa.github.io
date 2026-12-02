@@ -181,23 +181,11 @@
 .dot-grid { background-image: radial-gradient(color-mix(in oklab, var(--color-fg) 9%, transparent) 1px, transparent 1px); background-size: 22px 22px; }
 
 
-/* Hero figure: one slow playhead sweep, and the four pipeline stages taking turns. At rest (reduced
-   motion, or if animation never starts) the playhead waits mid-clip and every stage reads normally. */
-.signal-head { transform: translateX(240px); }
-@media (prefers-reduced-motion: no-preference) {
-  .signal-head { animation: sweep 9s cubic-bezier(.45, 0, .55, 1) infinite; }
-  .signal-stage { animation: stage 9s ease-in-out infinite; animation-delay: calc(var(--k) * 2.25s); }
-}
+/* The speech-recognition project drawing: the sound arcs pulse in turn. */
 @media (prefers-reduced-motion: no-preference) {
   .signal-arc { animation: arc 1.9s ease-out infinite; animation-delay: calc(var(--k) * .25s); }
-  .signal-train { animation: bob .8s ease-in-out infinite alternate; }
-  .signal-text { animation: txt 9s linear infinite; animation-delay: var(--t); opacity: 0; }
 }
 @keyframes arc { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes bob { from { transform: translateY(0); } to { transform: translateY(1px); } }
-@keyframes txt { 0%, 1% { opacity: 0; } 5%, 86% { opacity: 1; } 92%, 100% { opacity: 0; } }
-@keyframes sweep { from { transform: translateX(0); } to { transform: translateX(480px); } }
-@keyframes stage { 0%, 22% { background-color: var(--color-accent-soft); } 25%, 100% { background-color: var(--color-card); } }
 
 /* ---- Reveal on scroll --------------------------------------------------------------------------
    Progressive: nothing is hidden until JS has marked what's already on screen and added
@@ -324,3 +312,8 @@ dialog.palette::backdrop { background: rgb(0 0 0 / .55); backdrop-filter: blur(3
 @media (prefers-reduced-motion: no-preference) {
   .theme-fade, .theme-fade * { transition: background-color .15s ease, border-color .15s ease, color .15s ease, fill .15s ease !important; }
 }
+
+/* Space held for the hero figure while its chunk loads, close to its real height (a straight-line fit
+   of the measured heights), so nothing below it moves when it arrives. */
+.hero-ph { min-height: max(720px, calc(218px + 146vw)); }
+@media (min-width: 36rem) { .hero-ph { min-height: calc(.6875 * (min(100vw, 640px) - 72px) + 222px); } }

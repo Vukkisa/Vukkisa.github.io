@@ -608,7 +608,7 @@ export default function App() {
           </ul>
           <p className="rise mt-8 text-[1.0625rem] leading-relaxed text-soft" style={{ ['--d' as string]: '520ms' }}>{intro.summary}</p>
           <div data-loop data-reveal className="mt-12">
-            <Sketched when="view" seed={41} pad={6} rad={14}><Suspense fallback={<div aria-hidden="true" className="min-h-[49.75rem] min-[36rem]:min-h-[38.5rem]" />}><AIEcosystemHero /></Suspense></Sketched>
+            <Sketched when="view" seed={41} pad={6} rad={14}><Suspense fallback={<div aria-hidden="true" className="hero-ph" />}><AIEcosystemHero /></Suspense></Sketched>
           </div>
         </section>
 
